@@ -29,7 +29,7 @@ int main() {
         }
     }
 
-    fr.build_list();
+    if (fr.tree_state) fr.build_list();
 
     for (int hsh = 0; hsh < fr.bucket_count; hsh++) {
         for (auto & [k, v] : fr.table[hsh]) {

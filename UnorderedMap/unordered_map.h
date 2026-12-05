@@ -45,8 +45,6 @@ private:
 
     void rehash();
 
-    bool tree_state;
-
     int _sz;
 
     int hash(K key);
@@ -56,6 +54,8 @@ private:
 public:
 
     void build_list();
+
+    bool tree_state;
 
     int bucket_count = 8;
 
