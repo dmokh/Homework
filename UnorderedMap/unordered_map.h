@@ -2,25 +2,61 @@
 #define UNORDERED_MAP_H
 
 #include <vector>
+#include "../bst/bst.h"
+
+template <typename K, typename V>
+struct node {
+    K key;
+    V value;
+    
+    node() :  key(K()), value(V()) {
+    };
+
+    node(K _key, V _value) : key(_key), value(_value) {
+    };
+
+
+    bool operator<(node oth) {
+        return (key < oth.key);
+    }
+
+    bool operator>(node oth) {
+        return (key > oth.key);
+    }
+
+    bool operator==(node oth) {
+        return key == oth.key;
+    }
+
+    bool operator!=(node oth) {
+        return key != oth.key;
+    }
+};
 
 template <typename K, typename V>
 class unordered_map {
 private:
-    const int _table_size = 1000000;
+    int bucket_count = 8;
 
-    const int _P = 239;
-    
-    const int _M = 999983;
+    std::vector<int> deleted;
 
-    std::vector<int> _deleted;
+    std::vector<std::vector<std::pair<K, V>>> table;
 
-    std::vector<V> _table;
+    BinarySearchTree<node<int, std::vector<std::pair<K, V>>>> tree;
 
-    int * _index;
+    void build_tree();
+
+    void build_list();
+
+    void rehash();
+
+    bool tree_state;
 
     int _sz;
 
     int hash(K key);
+
+    double load_factor();
 
 public:
 

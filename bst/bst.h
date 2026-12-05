@@ -2,36 +2,46 @@
 #define BST_H
 #include <iostream>
 
+template<typename T>
 class Node {
 public:
-    int value;
+    T value;
 
-    Node *l, *r, *par;
+    Node<T> *l, *r, *par;
 
     Node();
 
-    Node(int _value);
+    Node(T _value);
 
-    Node* insert(int data);
+    Node<T>* insert(T data);
 
-    Node* find(int data);
+    Node<T>* find(T data);
 
     void print();
+
+    bool operator<(Node<T> oth);
+
+    bool operator>(Node<T> oth);
+
+    bool operator==(Node<T> oth);
 };
 
+template<typename T>
 class BinarySearchTree {
 private:
     int sz = 0;
 public:
-    Node* root;
+    Node<T>* root;
 
     BinarySearchTree();
     
-    void insert(int data);
+    void insert(T data);
 
-    void erase(int data);
+    void erase(T data);
 
-    bool contains(int data);
+    bool contains(T data);
+
+    T find(T data);
     
     void print();
 
@@ -39,5 +49,7 @@ public:
 
     int size();
 };
+
+#include "bst_r.h"
 
 #endif
