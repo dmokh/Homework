@@ -6,7 +6,13 @@
 
 template <typename K, typename V>
 int unordered_map<K, V>::hash(K key) {
-    return key % bucket_count;
+    int hash = 0;
+    int p = 31, pwr = 1;
+    for (int i = 0; i < int(key.size()); i++) {
+        hash = (hash + key[i] * pwr) % bucket_count;
+        pwr = (p * pwr) % bucket_count;
+    }
+    return hash;
 }   
 
 template <typename K, typename V>
@@ -97,7 +103,7 @@ void unordered_map<K, V>::push(K key, V value) {
     
     
     if (tree_state) {
-        tree.insert(node{hsh, std::vector<std::pair<K, V>>{{key, value}}});
+        tree.insert({hsh, std::vector<std::pair<K, V>>{{key, value}}});
     }
 }
 
@@ -204,8 +210,17 @@ void unordered_map<K, V>::change(K key, V value) {
 template <typename K, typename V>
 bool unordered_map<K, V>::contains(K key) {
     int hsh = hash(key);
-    return (!tree_state && table[hsh].empty()) || 
-        (tree_state && !tree.contains({hsh, std::vector<std::pair<K, V>>()}));
+    if (!tree_state) {
+        for (auto & [k, v] : table[hsh]) {
+            if (k == key) return true;
+        }
+    } else {
+        if (!tree.contains({hsh, std::vector<std::pair<K, V>>()})) return false;
+        for (auto & [k, v] : tree.find({hsh, std::vector<std::pair<K, V>>()}).value) {
+            if (k == key) return true;
+        }
+    }
+    return false;
 }
 
 template <typename K, typename V>
@@ -226,7 +241,6 @@ template <typename K, typename V>
 int unordered_map<K, V>::size() {
     return _sz;
 }
-
 
 
 #endif
