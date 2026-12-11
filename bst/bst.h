@@ -10,6 +10,8 @@ public:
 
     Node();
 
+    ~Node();
+
     Node(int _value);
 
     Node* insert(int data);
@@ -27,6 +29,8 @@ public:
 
     BinarySearchTree();
     
+    ~BinarySearchTree();
+
     void insert(int data);
 
     void erase(int data);

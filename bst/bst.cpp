@@ -1,10 +1,16 @@
 #include "bst.h"
 
 Node::Node() : value(0), l(nullptr), r(nullptr), par(nullptr) {
+
 };
 
 Node::Node(int _value) : l(nullptr), r(nullptr), par(nullptr), value(_value) {
+
 }; 
+
+Node::~Node() {
+    
+}
 
 Node* Node::insert(int data) {
     if (value == data) return nullptr;
@@ -47,7 +53,12 @@ void Node::print() {
 }
 
 BinarySearchTree::BinarySearchTree() : root(nullptr) {
+
 };
+
+BinarySearchTree::~BinarySearchTree() {
+    delete root;
+}
 
 void BinarySearchTree::insert(int data) {
     if (!root) {
@@ -68,6 +79,7 @@ void BinarySearchTree::erase(int data) {
         throw std::invalid_argument("Error: attempt to erase non-exsist element");
         return;
     }
+    sz--;
     if (node->l) {
         if (node != root) {
             if (node->par->l == node) {
