@@ -47,7 +47,11 @@ void DoublyLinkedList::insert_before(double x, int i) {
         new_el->data = x;
         new_el->prev = it->prev;
         new_el->next = it;
-        it->prev->next = new_el;
+        if (it->prev) {
+            it->prev->next = new_el;
+        } else {
+            header = new_el;
+        }
         it->prev = new_el;
     } else {
         throw std::range_error("Index is too large");
@@ -76,7 +80,11 @@ void DoublyLinkedList::insert_after(double x, int i) {
         new_el->data = x;
         new_el->next = it->next;
         new_el->prev = it;
-        it->next->prev = new_el;
+        if (it->next) {
+            it->next->prev = new_el;
+        } else {
+            last = new_el;
+        }
         it->next = new_el;
         if (i == size() - 1) {
             last = new_el;
@@ -105,7 +113,7 @@ void DoublyLinkedList::change(double x, int i) {
 
 void DoublyLinkedList::pop_back() {
     value* it = header;
-    while (it->next != nullptr) {
+    while (it && it->next) {
         it = it->next;
     }
     if (it != nullptr) {
@@ -128,6 +136,8 @@ void DoublyLinkedList::pop_front() {
     }
     if (header != nullptr) {
         header->prev = nullptr;
+    } else {
+        last = header;
     }
     if (it) {
         delete it;
@@ -149,12 +159,18 @@ void DoublyLinkedList::pop(int i) {
         if (it != nullptr) {
             if (i == size() - 1) {
                 last = it->prev;
+                if (!last) {
+                    header = last;
+                }
             }
             if (it->prev != nullptr) {
                 it->prev->next = it->next;
             }
             if (it->next != nullptr) {
                 it->next->prev = it->prev;
+            }
+            if (i == 0) {
+                header = it->next;
             }
             delete it;
         }
@@ -176,6 +192,7 @@ void DoublyLinkedList::pop_by_value(double x) {
         }
         if (it->next != nullptr) {
             it->next->prev = it->prev;
+        } else {
             last = it->prev;
         }
         delete it;
@@ -209,7 +226,7 @@ void DoublyLinkedList::pop_all_by_value(double x) {
 }
 
 value* DoublyLinkedList::find(double x, bool from_begin = true) {
-    value* it;
+    value* it = nullptr;
     if (from_begin) {
         it = header;
         while (it != nullptr && x != it->data) {
@@ -257,6 +274,8 @@ void DoublyLinkedList::clear() {
         delete it;
         it = it2;
     }
+    header = nullptr;
+    last = nullptr;
 }
 
 void DoublyLinkedList::print() {
@@ -288,8 +307,13 @@ void DoublyLinkedList::add(DoublyLinkedList* list2) {
         value *new_el = new value{0, nullptr, nullptr};
         new_el->data = it2->data;
         new_el->prev = it;
-        it->next = new_el;
-        it = it->next;
+        if (it) {
+            it->next = new_el;
+            it = it->next;
+        } else {
+            header = new_el;
+            it = header;
+        }
         it2 = it2->next;
     }
 }
