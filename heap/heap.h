@@ -17,6 +17,8 @@ private:
 public:
     Heap();
 
+    ~Heap();
+
     Heap(std::vector<T> & a);
 
     void Push(T x);

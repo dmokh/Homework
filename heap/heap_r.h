@@ -70,7 +70,10 @@ template <typename T>
 Heap<T>::Heap() : heap(1, T()) {};
 
 template <typename T>
-Heap<T>::Heap(std::vector<T> & a) : heap(T()) {
+Heap<T>::~Heap() {};
+
+template <typename T>
+Heap<T>::Heap(std::vector<T> & a) : heap(1, T()) {
     for (int & x : a) Push(x);
 }
 
