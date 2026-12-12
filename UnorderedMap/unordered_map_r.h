@@ -204,8 +204,8 @@ void unordered_map<K, V>::change(K key, V value) {
 template <typename K, typename V>
 bool unordered_map<K, V>::contains(K key) {
     int hsh = hash(key);
-    return (!tree_state && table[hsh].empty()) || 
-        (tree_state && !tree.contains({hsh, std::vector<std::pair<K, V>>()}));
+    return (!tree_state && !table[hsh].empty()) || 
+        (tree_state && tree.contains({hsh, std::vector<std::pair<K, V>>()}));
 }
 
 template <typename K, typename V>
