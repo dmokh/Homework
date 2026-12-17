@@ -1,70 +1,62 @@
-#include <iostream>
-#include <cstdio>
-#include <cstring>
-#include <cmath>
-using namespace std;
-struct value {
-    double data;
-    value* next;
-    value* prev;
-    value(double _data, value* _next, value* _prev) : data(_data), next(_next), prev(_prev) {};
+#include "stack.h"
+
+value::value(double _data, value* _next, value* _prev) : data(_data), next(_next), prev(_prev) {
+
+}
+
+Stack::Stack() : header(nullptr) {
+
 };
 
-class Stack {
-private:
-    value* header;
+Stack::~Stack() {
+    clear();
+}
 
-public:
+bool Stack::isEmpty() {
+    return header == nullptr;
+}
 
-    Stack() : header(nullptr) {};
-
-    ~Stack() {
-        clear();
+void Stack::add(double x) {
+    value* new_el = new value(x, header, nullptr);
+    if (header != nullptr) {
+        header->prev = new_el;
     }
+    header = new_el;
+}
 
-    bool isEmpty() {
-        return header == nullptr;
+void Stack::pop() {
+    value* it = header;
+    if (header != nullptr) {
+        header = header->next;
+        header->prev = nullptr;
     }
-
-    void add(double x) {
-        value* new_el = new value(x, header, nullptr);
-        if(header != nullptr) header->prev = new_el;
-        header = new_el;
-    }
-
-    void pop() {
-        value* it = header;
-        if (header != nullptr) {
-            header = header->next;
-        }
-        if (header != nullptr) {
-            header->prev = nullptr;
-        }
+    if (it) {
         delete it;
+    } else {
+        throw std::out_of_range("List is empty");
     }
+}
 
-    int size() {
-        int x = 0;
-        value* it = header;
-        while (it != nullptr) {
-            x++;
-            it = it->next;
-        }
-        return x;
+int Stack::size() {
+    int x = 0;
+    value* it = header;
+    while (it != nullptr) {
+        x++;
+        it = it->next;
     }
+    return x;
+}
 
-    value* front() {
-        return header;
+value* Stack::front() {
+    return header;
+}
+
+void Stack::clear() {
+    value* it = header;
+    while (it != nullptr) {
+        value *it2 = it;
+        it = it->next;
+        delete it2;
     }
-
-    void clear() {
-        value* it = header;
-        while (it != nullptr) {
-            value *it2 = it;
-            it = it->next;
-            delete it2;
-        }
-        header = nullptr;
-    }
-
-};
+    header = nullptr;
+}
